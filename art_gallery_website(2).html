@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminous Gallery - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #f39c12;
+            --light-bg: #ecf0f1;
+            --dark-text: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #34495e 100%);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff !important;
+            transition: transform 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+        }
+
+        .login-image {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800') center/cover;
+            min-height: 400px;
+        }
+
+        .login-form-section {
+            flex: 1;
+            padding: 50px 40px;
+        }
+
+        .login-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .login-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+
+        .form-control {
+            border: 2px solid #ecf0f1;
+            border-radius: 10px;
+            padding: 12px 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        /* SignUp Page Styles */
+        .signup-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 50px 20px;
+        }
+
+        .signup-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 50px 40px;
+        }
+
+        /* Gallery Home Page */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1536924940846-227afb31e2a5?w=1600') center/cover;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .features-section {
+            padding: 80px 0;
+            background: var(--light-bg);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        /* Art Display Page */
+        .art-grid {
+            padding: 60px 0;
+        }
+
+        .art-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: white;
+            margin-bottom: 30px;
+        }
+
+        .art-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .art-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .art-info {
+            padding: 20px;
+        }
+
+        .art-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--dark-text);
+            margin-bottom: 10px;
+        }
+
+        .artist-name {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* Individual Art Page */
+        .art-detail-section {
+            padding: 60px 0;
+        }
+
+        .art-main-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .art-description {
+            padding: 30px;
+        }
+
+        .art-detail-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .similar-art-section {
+            background: var(--light-bg);
+            padding: 60px 0;
+        }
+
+        .footer {
+            background: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .login-image {
+                display: none;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="page-content">
+        <div class="login-container">
+            <div class="login-card fade-in">
+                <div class="login-image"></div>
+                <div class="login-form-section">
+                    <h2 class="login-title">Welcome Back</h2>
+                    <p class="login-subtitle">Login to explore our art collection</p>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter your password">
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="button" class="btn btn-primary w-100 mb-3" onclick="showPage('homePage')">Login</button>
+                        <div class="text-center">
+                            <p>Don't have an account? <a href="#" onclick="showPage('signupPage')" class="text-decoration-none">Sign Up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signupPage" class="page-content" style="display: none;">
+        <div class="signup-container">
+            <div class="signup-card fade-in">
+                <h2 class="login-title text-center">Create Account</h2>
+                <p class="login-subtitle text-center">Join our art community today</p>
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your full name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" class="form-control" placeholder="Create a password">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" placeholder="Confirm your password">
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="agreeTerms">
+                        <label class="form-check-label" for="agreeTerms">I agree to Terms & Conditions</label>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 mb-3" onclick="showPage('homePage')">Sign Up</button>
+                    <div class="text-center">
+                        <p>Already have an account? <a href="#" onclick="showPage('loginPage')" class="text-decoration-none">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALLERY HOME PAGE -->
+    <div id="homePage" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="hero-title fade-in">Discover Timeless Art</h1>
+                <p class="hero-subtitle fade-in">Explore masterpieces from renowned artists around the world</p>
+                <button class="btn btn-primary btn-lg hover-lift" onclick="showPage('artDisplayPage')">
+                    Explore Gallery <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="features-section">
+            <div class="container">
+                <h2 class="text-center mb-5 fade-in">Why Choose Luminous Gallery</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card hover-lift fade-in">
+                            <div class="feature-icon"><i class="fas fa-images"></i></div>
+                            <h4>Curated Collection</h4>
+                            <p>Hand-picked artworks from celebrated artists worldwide</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card hover-lift fade-in">
+                            <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                            <h4>Authentic Art</h4>
+                            <p>Every piece is verified and authenticated by experts</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card hover-lift fade-in">
+                            <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                            <h4>Global Reach</h4>
+                            <p>Connecting art lovers across continents</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART DISPLAY PAGE -->
+    <div id="artDisplayPage" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav2">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav2">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-grid">
+            <div class="container">
+                <h2 class="text-center mb-5 fade-in">Our Art Collection</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1578926288207-a90a5366759a?w=600" alt="Starry Night" class="art-image">
+                            <div class="art-info">
+                                <h3 class="art-title">Starry Night</h3>
+                                <p class="artist-name"><i class="fas fa-user"></i> Vincent van Gogh</p>
+                                <a href="#" onclick="showPage('art1Page')" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+    e5fd01988ec?w=600" alt="The Great Wave" class="art-image">
+                            <div class="art-info">
+                                <h3 class="art-title">The Great Wave</h3>
+                                <p class="artist-name"><i class="fas fa-user"></i> Katsushika Hokusai</p>
+                                <a href="#" onclick="showPage('art2Page')" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600" alt="Girl with Pearl Earring" class="art-image">
+                            <div class="art-info">
+                                <h3 class="art-title">Girl with Pearl Earring</h3>
+                                <p class="artist-name"><i class="fas fa-user"></i> Johannes Vermeer</p>
+                                <a href="#" onclick="showPage('art3Page')" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1580477667995-2b94f01c9516?w=600" alt="The Persistence of Memory" class="art-image">
+                            <div class="art-info">
+                                <h3 class="art-title">The Persistence of Memory</h3>
+                                <p class="artist-name"><i class="fas fa-user"></i> Salvador Dalí</p>
+                                <a href="#" onclick="showPage('art4Page')" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=600" alt="The Birth of Venus" class="art-image">
+                            <div class="art-info">
+                                <h3 class="art-title">The Birth of Venus</h3>
+                                <p class="artist-name"><i class="fas fa-user"></i> Sandro Botticelli</p>
+                                <a href="#" onclick="showPage('art5Page')" class="btn btn-outline-primary">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART 1: STARRY NIGHT -->
+    <div id="art1Page" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav3">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav3">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-detail-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <img src="https://images.unsplash.com/photo-1549887534-1541e9326642?w=800" alt="Starry Night" class="art-main-image">
+                    </div>
+                    <div class="col-md-6 slide-in-left">
+                        <div class="art-description">
+                            <h1 class="art-detail-title">Starry Night</h1>
+                            <p class="artist-name" style="font-size: 1.2rem;"><i class="fas fa-user"></i> Vincent van Gogh</p>
+                            <p class="text-muted mb-4"><i class="fas fa-calendar"></i> 1889</p>
+                            <p class="mb-4">
+                                The Starry Night is one of the most recognized pieces in modern art. Created during van Gogh's stay at the asylum in Saint-Rémy-de-Provence, this masterpiece depicts a swirling night sky over a French village. The painting showcases van Gogh's distinctive style with its bold, dramatic brushstrokes and vibrant colors that capture the emotional intensity of the scene.
+                            </p>
+                            <p class="mb-4">
+                                The painting features a cypress tree in the foreground, rolling hills, and a small village beneath an expressive sky filled with swirling clouds and bright stars. The composition creates a sense of movement and emotion that has captivated viewers for over a century.
+                            </p>
+                            <a href="#" onclick="showPage('artDisplayPage')" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="similar-art-section">
+            <div class="container">
+                <h2 class="text-center mb-5">Similar Artworks</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1579541814924-49fef5eb2bdf?w=600" alt="Sunflowers" class="art-image">
+                            <div class="art-info">
+                                <h4>Sunflowers</h4>
+                                <p class="artist-name">Vincent van Gogh</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=600" alt="Irises" class="art-image">
+                            <div class="art-info">
+                                <h4>Irises</h4>
+                                <p class="artist-name">Vincent van Gogh</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1577083288073-40892c0860c5?w=600" alt="Café Terrace" class="art-image">
+                            <div class="art-info">
+                                <h4>Café Terrace at Night</h4>
+                                <p class="artist-name">Vincent van Gogh</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART 2: THE GREAT WAVE -->
+    <div id="art2Page" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav4">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav4">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-detail-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <img src="https://images.unsplash.com/photo-1551026173-122a8883d685?w=800" alt="The Great Wave" class="art-main-image">
+                    </div>
+                    <div class="col-md-6 slide-in-left">
+                        <div class="art-description">
+                            <h1 class="art-detail-title">The Great Wave off Kanagawa</h1>
+                            <p class="artist-name" style="font-size: 1.2rem;"><i class="fas fa-user"></i> Katsushika Hokusai</p>
+                            <p class="text-muted mb-4"><i class="fas fa-calendar"></i> 1831</p>
+                            <p class="mb-4">
+                                The Great Wave off Kanagawa is a woodblock print by Japanese artist Katsushika Hokusai, published during the Edo period. It is the most famous work in Japanese art and one of the most recognizable works of art in the world. The print depicts three boats moving through a storm-tossed sea, with a large wave forming a claw-like shape that threatens to engulf them.
+                            </p>
+                            <p class="mb-4">
+                                In the background, Mount Fuji rises as a small, calm presence amidst the chaos. The contrast between the violent wave and the serene mountain creates a powerful composition that has influenced countless artists worldwide. This masterpiece is part of Hokusai's series "Thirty-six Views of Mount Fuji."
+                            </p>
+                            <a href="#" onclick="showPage('artDisplayPage')" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="similar-art-section">
+            <div class="container">
+                <h2 class="text-center mb-5">Similar Artworks</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600" alt="Japanese Art" class="art-image">
+                            <div class="art-info">
+                                <h4>Red Fuji</h4>
+                                <p class="artist-name">Katsushika Hokusai</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?w=600" alt="Storm" class="art-image">
+                            <div class="art-info">
+                                <h4>Thunder Storm</h4>
+                                <p class="artist-name">Katsushika Hokusai</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?w=600" alt="Japanese Wave" class="art-image">
+                            <div class="art-info">
+                                <h4>The Sea at Satta</h4>
+                                <p class="artist-name">Katsushika Hokusai</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART 3: GIRL WITH PEARL EARRING -->
+    <div id="art3Page" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav5">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav5">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-detail-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=800" alt="Girl with Pearl Earring" class="art-main-image">
+                    </div>
+                    <div class="col-md-6 slide-in-left">
+                        <div class="art-description">
+                            <h1 class="art-detail-title">Girl with a Pearl Earring</h1>
+                            <p class="artist-name" style="font-size: 1.2rem;"><i class="fas fa-user"></i> Johannes Vermeer</p>
+                            <p class="text-muted mb-4"><i class="fas fa-calendar"></i> 1665</p>
+                            <p class="mb-4">
+                                Girl with a Pearl Earring is an oil painting by Dutch Golden Age painter Johannes Vermeer. Often referred to as the "Mona Lisa of the North" or the "Dutch Mona Lisa," this captivating portrait depicts a European girl wearing an exotic dress, an oriental turban, and a large pearl earring.
+                            </p>
+                            <p class="mb-4">
+                                The painting is remarkable for its use of light and shadow, creating a sense of intimacy and mystery. The girl's enigmatic gaze and the luminous quality of the pearl earring have made this work one of the most celebrated portraits in art history. The painting exemplifies Vermeer's mastery of color and light.
+                            </p>
+                            <a href="#" onclick="showPage('artDisplayPage')" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="similar-art-section">
+            <div class="container">
+                <h2 class="text-center mb-5">Similar Artworks</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?w=600" alt="Portrait" class="art-image">
+                            <div class="art-info">
+                                <h4>The Milkmaid</h4>
+                                <p class="artist-name">Johannes Vermeer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1577083288073-40892c0860c5?w=600" alt="Dutch Art" class="art-image">
+                            <div class="art-info">
+                                <h4>The Music Lesson</h4>
+                                <p class="artist-name">Johannes Vermeer</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1579541814924-49fef5eb2bdf?w=600" alt="Woman" class="art-image">
+                            <div class="art-info">
+                                <h4>Woman with a Water Jug</h4>
+                                <p class="artist-name">Johannes Vermeer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART 4: THE PERSISTENCE OF MEMORY -->
+    <div id="art4Page" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav6">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav6">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-detail-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <img src="https://images.unsplash.com/photo-1580477667995-2b94f01c9516?w=800" alt="The Persistence of Memory" class="art-main-image">
+                    </div>
+                    <div class="col-md-6 slide-in-left">
+                        <div class="art-description">
+                            <h1 class="art-detail-title">The Persistence of Memory</h1>
+                            <p class="artist-name" style="font-size: 1.2rem;"><i class="fas fa-user"></i> Salvador Dalí</p>
+                            <p class="text-muted mb-4"><i class="fas fa-calendar"></i> 1931</p>
+                            <p class="mb-4">
+                                The Persistence of Memory is one of Salvador Dalí's most recognizable works and a defining piece of Surrealism. The painting features melting pocket watches in a dreamlike landscape, exploring themes of time, memory, and the subconscious. The soft, drooping watches challenge our perception of time as rigid and absolute.
+                            </p>
+                            <p class="mb-4">
+                                Dalí created this masterpiece using his "paranoiac-critical method," which involved inducing paranoid states to access the subconscious. The barren landscape, inspired by the cliffs of Catalonia, adds to the surreal and otherworldly atmosphere. This painting has become an icon of modern art and popular culture.
+                            </p>
+                            <a href="#" onclick="showPage('artDisplayPage')" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="similar-art-section">
+            <div class="container">
+                <h2 class="text-center mb-5">Similar Artworks</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1547826039-bfc35e0f1ea8?w=600" alt="Surrealism" class="art-image">
+                            <div class="art-info">
+                                <h4>The Elephants</h4>
+                                <p class="artist-name">Salvador Dalí</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=600" alt="Abstract" class="art-image">
+                            <div class="art-info">
+                                <h4>Galatea of the Spheres</h4>
+                                <p class="artist-name">Salvador Dalí</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1594398901394-4e34939a4fd0?w=600" alt="Dream" class="art-image">
+                            <div class="art-info">
+                                <h4>The Temptation of St. Anthony</h4>
+                                <p class="artist-name">Salvador Dalí</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ART 5: THE BIRTH OF VENUS -->
+    <div id="art5Page" class="page-content" style="display: none;">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="#" onclick="showPage('homePage')">
+                    <i class="fas fa-palette"></i> Luminous Gallery
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav7">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav7">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('homePage')">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('artDisplayPage')">Gallery</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" onclick="showPage('loginPage')">Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="art-detail-section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 fade-in">
+                        <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=800" alt="The Birth of Venus" class="art-main-image">
+                    </div>
+                    <div class="col-md-6 slide-in-left">
+                        <div class="art-description">
+                            <h1 class="art-detail-title">The Birth of Venus</h1>
+                            <p class="artist-name" style="font-size: 1.2rem;"><i class="fas fa-user"></i> Sandro Botticelli</p>
+                            <p class="text-muted mb-4"><i class="fas fa-calendar"></i> 1485</p>
+                            <p class="mb-4">
+                                The Birth of Venus is one of the most famous paintings of the Italian Renaissance. Created by Sandro Botticelli, it depicts the goddess Venus emerging from the sea as a fully grown woman, arriving at the shore on a giant scallop shell. The painting is housed in the Uffizi Gallery in Florence, Italy.
+                            </p>
+                            <p class="mb-4">
+                                The composition shows Venus standing in a contrapposto pose, with her long hair partially covering her body. To her left, the wind god Zephyrus blows her toward the shore, while a nymph waits to clothe her. This masterpiece represents the rebirth of classical culture and the humanist values of the Renaissance period.
+                            </p>
+                            <a href="#" onclick="showPage('artDisplayPage')" class="btn btn-primary">
+                                <i class="fas fa-arrow-left"></i> Back to Gallery
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="similar-art-section">
+            <div class="container">
+                <h2 class="text-center mb-5">Similar Artworks</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1578926288207-a90a5366759a?w=600" alt="Renaissance" class="art-image">
+                            <div class="art-info">
+                                <h4>Primavera</h4>
+                                <p class="artist-name">Sandro Botticelli</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01988ec?w=600" alt="Classical" class="art-image">
+                            <div class="art-info">
+                                <h4>Madonna of the Magnificat</h4>
+                                <p class="artist-name">Sandro Botticelli</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="art-card hover-lift">
+                            <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=600" alt="Venus" class="art-image">
+                            <div class="art-info">
+                                <h4>Venus and Mars</h4>
+                                <p class="artist-name">Sandro Botticelli</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="container">
+                <h4>Luminous Gallery</h4>
+                <p>Where Art Meets Passion</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+                <p class="mt-3">&copy; 2024 Luminous Gallery. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => page.style.display = 'none');
+            
+            // Show selected page
+            document.getElementById(pageId).style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Add smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
